@@ -13,6 +13,9 @@ import AboutScreen from '../screens/AboutScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import NotificationsScreen from '../screens/NotificationsScreen';
 import SosAlertScreen from '../screens/SosAlertScreen';
+import LoginScreen from '../screens/LoginScreen';
+import SignupScreen from '../screens/SignupScreen';
+import ForgotPasswordScreen from '../screens/ForgotPasswordScreen';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
 const DRAWER_WIDTH = Math.min(300, SCREEN_WIDTH * 0.75);
@@ -24,6 +27,9 @@ const SCREENS: Record<string, any> = {
   About: AboutScreen,
   Settings: SettingsScreen,
   SosAlert: SosAlertScreen,
+  Login: LoginScreen,
+  Signup: SignupScreen,
+  ForgotPassword: ForgotPasswordScreen,
 };
 
 export default function AppNavigator() {
@@ -88,6 +94,7 @@ export default function AppNavigator() {
           }}
           style={styles.item}
         >
+          <Text style={styles.iconshow}>🏠</Text>
           <Text style={styles.itemText}>Home</Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -97,6 +104,7 @@ export default function AppNavigator() {
           }}
           style={styles.item}
         >
+          <Text style={styles.iconshow}>📞</Text>
           <Text style={styles.itemText}>Emergency Contacts</Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -106,6 +114,7 @@ export default function AppNavigator() {
           }}
           style={styles.item}
         >
+          <Text style={styles.iconshow}>🔔</Text>
           <Text style={styles.itemText}>Notifications</Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -115,6 +124,7 @@ export default function AppNavigator() {
           }}
           style={styles.item}
         >
+          <Text style={styles.iconshow}>ℹ️</Text>
           <Text style={styles.itemText}>About</Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -124,6 +134,7 @@ export default function AppNavigator() {
           }}
           style={styles.item}
         >
+          <Text style={styles.iconshow}>⚙️</Text>
           <Text style={styles.itemText}>Settings</Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -133,6 +144,7 @@ export default function AppNavigator() {
           }}
           style={styles.item}
         >
+          <Text style={styles.iconshow}>🚨</Text>
           <Text style={styles.itemText}>SOS Alert</Text>
         </TouchableOpacity>
       </Animated.View>
@@ -147,10 +159,15 @@ const styles = StyleSheet.create({
     left: 0,
     top: 0,
     bottom: 0,
-    backgroundColor: '#fff',
+    backgroundColor: '#181c24',
     paddingTop: 60,
-    paddingHorizontal: 12,
-    elevation: 10,
+    paddingHorizontal: 18,
+    elevation: 20,
+    borderTopRightRadius: 24,
+    borderBottomRightRadius: 24,
+    shadowColor: '#000',
+    shadowOpacity: 0.7,
+    shadowRadius: 16,
   },
   overlay: {
     position: 'absolute',
@@ -161,7 +178,32 @@ const styles = StyleSheet.create({
     backgroundColor: '#000',
   },
   overlayTouchable: { flex: 1 },
-  drawerTitle: { fontSize: 20, fontWeight: '700', marginBottom: 18 },
-  item: { paddingVertical: 12 },
-  itemText: { fontSize: 16 },
+  drawerTitle: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    marginBottom: 28,
+    color: '#ffd54f',
+    letterSpacing: 1.2,
+    alignSelf: 'center',
+  },
+  iconshow: {
+    fontSize: 18,
+    marginRight: 12,
+  },
+
+  item: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 14,
+    paddingHorizontal: 6,
+    borderRadius: 8,
+    marginBottom: 2,
+  },
+  itemText: {
+    fontSize: 16,
+    color: '#f3f4f6',
+    marginLeft: 12,
+    fontWeight: '500',
+    letterSpacing: 0.2,
+  },
 });

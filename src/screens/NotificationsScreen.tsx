@@ -44,18 +44,18 @@ export default function NotificationsScreen({
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff', padding: 16 },
+  container: { flex: 1, backgroundColor: '#181c24', padding: 16 },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: 12,
   },
-  heading: { fontSize: 18, fontWeight: '700' },
+  heading: { fontSize: 18, fontWeight: '700', color: '#ffd54f' },
   closeButton: { padding: 4, marginLeft: 12 },
-  closeText: { fontSize: 28, color: '#888', fontWeight: 'bold' },
-  row: { paddingVertical: 12, borderBottomWidth: 1, borderColor: '#f1f1f1' },
-  title: { fontSize: 15 },
-  time: { color: '#888', marginTop: 4 },
-  empty: { color: '#666', textAlign: 'center' },
+  closeText: { fontSize: 28, color: '#fff', fontWeight: 'bold' },
+  row: { paddingVertical: 12, borderBottomWidth: 1, borderColor: '#232837' },
+  title: { fontSize: 15, color: '#fff' },
+  time: { color: '#ffd54f', marginTop: 4 },
+  empty: { color: '#bbb', textAlign: 'center' },
 });

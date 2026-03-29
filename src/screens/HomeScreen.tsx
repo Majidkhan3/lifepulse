@@ -63,12 +63,20 @@ export default function HomeScreen({ navigation }: { navigation: any }) {
           <Text style={styles.hamburger}>☰</Text>
         </TouchableOpacity>
         <Text style={styles.appTitle}>Safepulse</Text>
-        <TouchableOpacity
-          onPress={() => navigation.navigate('Notifications')}
-          style={styles.iconButton}
-        >
-          <Text style={styles.hamburger}>🔔</Text>
-        </TouchableOpacity>
+        <View style={styles.personbutton}>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('Notifications')}
+            style={styles.iconButton}
+          >
+            <Text style={styles.hamburger}>🔔</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('Login')}
+            style={styles.iconButton}
+          >
+            <Text style={styles.hamburger}>👤</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       <View style={styles.content}>
@@ -128,6 +136,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   iconButton: { width: 36, alignItems: 'center' },
+  personbutton: { flexDirection: 'row' },
   hamburger: { fontSize: 22, color: '#fff' },
   appTitle: { color: '#ffd54f', fontSize: 18, fontWeight: '700' },
   content: { padding: 18, alignItems: 'center' },
